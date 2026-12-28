@@ -89,6 +89,15 @@ curl -X PATCH http://localhost:4000/api/orders/1 \
   -d '{"status":"Completed"}'
 ```
 
+## Deployment (Render + Vercel)
+
+Config files are included (`render.yaml` and `frontend/vercel.json`) if you want to deploy a live copy:
+
+1. **Backend on Render**: Go to Render -> **New +** -> **Blueprint**, select this repo, and deploy `sudu-production-order-api`. Copy the generated service URL (e.g. `https://sudu-production-order-api.onrender.com`). Note that Render's free tier uses an ephemeral disk, so SQLite re-seeds the 6 demo orders whenever the service restarts.
+2. **Frontend on Vercel**: Import this repo in Vercel, set **Root Directory** to `frontend`, and add the environment variable:
+   - `VITE_API_BASE_URL` = `https://<your-render-url>.onrender.com/api`
+3. *(Optional)* In Render, set `CORS_ORIGIN` to your exact Vercel URL instead of `*`.
+
 ## Tech Choices
 
 - **Vue 3 + Vite**: Clean `<script setup>` syntax, fast dev server, and Vue 3 is preferred over Vue 2 for new work.
