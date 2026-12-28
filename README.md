@@ -2,6 +2,12 @@
 
 This is a production order management dashboard built for the SuDu AI pre-task. It lets manufacturing managers view active orders, create new ones, filter/sort the queue, and move jobs through `Pending`, `In Progress`, and `Completed` states.
 
+- **Live Demo:** https://sudu.khairulamin.dev
+- **API Health Check:** https://sudu-production-order-api-iiy7.onrender.com/api/health
+- **Demo Login:** `manager@sudu.ai` / `SuduErp2026!` *(pre-filled with a 1-click login button)*
+
+> Note: The backend runs on Render's free tier, so the very first login request after idle time may take ~30-50 seconds to wake up.
+
 Under the hood it's a Vue 3 + Pinia frontend talking to an Express.js + SQLite API, with JWT auth and a lightweight priority scoring module to help surface urgent orders first.
 
 ## Why This Matters (For Non-Technical Stakeholders)
