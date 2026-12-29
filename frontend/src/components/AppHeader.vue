@@ -14,14 +14,23 @@ defineEmits(['logout']);
 </script>
 
 <template>
-  <header class="app-header" role="banner">
+  <header v-if="isAuthenticated" class="app-header" role="banner">
     <div class="container header-inner">
       <div class="brand-group">
-        <div class="brand-mark" aria-hidden="true">SD</div>
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2L2 7l10 5 10-5-10-5z" />
+            <path d="M2 17l10 5 10-5" />
+            <path d="M2 12l10 5 10-5" />
+          </svg>
+        </div>
         <div>
-          <h1 class="brand-title">SuDu AI • Manufacturing Execution &amp; ERP</h1>
+          <div class="brand-title-row">
+            <h1 class="brand-title">SuDu ERP</h1>
+            <span class="env-badge">Production Control</span>
+          </div>
           <p class="brand-subtitle">
-            Intelligent Production Order Scheduling &amp; Dispatch Console
+            Manufacturing Execution &amp; Order Scheduling
           </p>
         </div>
       </div>
@@ -29,7 +38,7 @@ defineEmits(['logout']);
       <div v-if="isAuthenticated" class="user-controls">
         <div class="user-pill" aria-label="Authenticated operator">
           <span class="status-dot" aria-hidden="true"></span>
-          <span>{{ user?.name || user?.email || 'Production Manager' }}</span>
+          <span class="user-name">{{ user?.name || user?.email || 'Plant Manager' }}</span>
         </div>
         <button
           type="button"

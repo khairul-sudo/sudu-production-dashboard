@@ -163,8 +163,14 @@ function onSubmit() {
           data-testid="ai-priority-preview"
         >
           <div class="ai-preview-header">
-            <span>SuDu AI Priority Estimate</span>
+            <span>AI Priority Estimate</span>
             <span>{{ aiPreview.score }}/100 ({{ aiPreview.level }})</span>
+          </div>
+          <div class="ai-preview-bar-track" aria-hidden="true">
+            <div
+              class="ai-preview-bar-fill"
+              :style="{ width: `${aiPreview.score}%` }"
+            ></div>
           </div>
           <p class="ai-preview-reason">{{ aiPreview.reason }}</p>
         </div>

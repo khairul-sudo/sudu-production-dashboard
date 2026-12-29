@@ -8,6 +8,7 @@ import KpiSummaryCards from './components/KpiSummaryCards.vue';
 import CreateOrderForm from './components/CreateOrderForm.vue';
 import OrderFilterBar from './components/OrderFilterBar.vue';
 import OrderTable from './components/OrderTable.vue';
+import LiveFactoryBackground from './components/LiveFactoryBackground.vue';
 
 const authStore = useAuthStore();
 const orderStore = useOrderStore();
@@ -46,14 +47,6 @@ async function handleLogin({ email, password }) {
   }
 }
 
-async function handleDemoLogin() {
-  try {
-    await authStore.loginWithDemoAccount();
-  } catch (_err) {
-    // Handled in authStore.error
-  }
-}
-
 async function handleCreateOrder(payload) {
   try {
     await orderStore.createOrder(payload);
@@ -76,6 +69,13 @@ function handleFilterChange(key, value) {
 </script>
 
 <template>
+  <div
+    class="app-backdrop"
+    :class="{ 'app-backdrop-canvas': authStore.isAuthenticated }"
+    aria-hidden="true"
+  >
+    <LiveFactoryBackground :mode="authStore.isAuthenticated ? 'canvas' : 'video'" />
+  </div>
   <a href="#main-content" class="skip-link">Skip to main content</a>
 
   <AppHeader
@@ -95,7 +95,6 @@ function handleFilterChange(key, value) {
       :loading="authStore.loading"
       :error="authStore.error"
       @login="handleLogin"
-      @demo-login="handleDemoLogin"
     />
 
     <template v-else>

@@ -4,7 +4,7 @@ This is a production order management dashboard built for the SuDu AI pre-task. 
 
 - **Live Demo:** https://sudu.khairulamin.dev
 - **API Health Check:** https://sudu-production-order-api-iiy7.onrender.com/api/health
-- **Demo Login:** `manager@sudu.ai` / `SuduErp2026!` *(pre-filled with a 1-click login button)*
+- **Demo Login:** `manager@sudu.ai` / `SuduErp2026!` *(pre-filled on the login screen)*
 
 > Note: The backend runs on Render's free tier, so the very first login request after idle time may take ~30-50 seconds to wake up.
 
